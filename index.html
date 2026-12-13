@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>চিঠির যাত্রা</title>
+<meta name="theme-color" content="#FBF3E4">
+<meta name="description" content="একটা কাগজের বিমান, কিছু স্মৃতি, আর একটা চিঠি।">
+<link rel="preload" href="tiro-bangla-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="noto-bn-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading is-locked">
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<!-- scroll-এর উচ্চতা এখানে; পুরো যাত্রা এই দৈর্ঘ্যে ঘটে -->
+<main id="scroller"></main>
+
+<!-- পরের ধাপে chapter-এর লেখা এখানে আসবে -->
+<div id="story" aria-live="polite"></div>
+
+<div id="loader" role="status">
+  <svg class="fold" viewBox="0 0 120 80" aria-hidden="true">
+    <polygon class="p1" points="8,40 112,8 52,44"/>
+    <polygon class="p2" points="8,40 52,44 60,72"/>
+    <polygon class="p3" points="112,8 52,44 60,72"/>
+  </svg>
+  <p class="loader-text">ভাঁজ হচ্ছে…</p>
+  <div class="bar"><i id="bar-fill"></i></div>
+  <p class="pct" id="pct">০%</p>
+  <p class="err" id="err" hidden></p>
+</div>
+
+<section id="intro" aria-hidden="true">
+  <p class="eyebrow">CSM Mohasin Alam-এর পক্ষ থেকে</p>
+  <h1>চিঠির যাত্রা</h1>
+  <p class="sub">একটা কাগজের বিমান, কিছু স্মৃতি,<br>আর একটা চিঠি।</p>
+  <button id="start" type="button">শুরু করি</button>
+  <p class="tip">ধীরে ধীরে নিচে scroll করো</p>
+</section>
+
+<div id="hint" aria-hidden="true"><span>নিচে scroll করো</span><i></i></div>
+
+<nav id="rail" aria-hidden="true">
+  <div class="line"><i id="rail-fill"></i></div>
+  <b style="--t:10%">১</b><b style="--t:30%">২</b><b style="--t:50%">৩</b><b style="--t:70%">৪</b><b style="--t:90%">৫</b>
+</nav>
+
+<div id="debug" hidden></div>
+
+<noscript><p style="padding:2rem;font-family:sans-serif">এই অভিজ্ঞতার জন্য JavaScript চালু থাকতে হবে।</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
