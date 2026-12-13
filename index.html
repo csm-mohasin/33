@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>চিঠির যাত্রা</title>
-<meta name="theme-color" content="#FBF3E4">
+<meta name="theme-color" content="#2a1f4a">
 <meta name="description" content="একটা কাগজের বিমান, কিছু স্মৃতি, আর একটা চিঠি।">
 <link rel="preload" href="tiro-bangla-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="noto-bn-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,12 +13,56 @@
 <body class="is-loading is-locked">
 
 <canvas id="stage" aria-hidden="true"></canvas>
-
-<!-- scroll-এর উচ্চতা এখানে; পুরো যাত্রা এই দৈর্ঘ্যে ঘটে -->
 <main id="scroller"></main>
 
-<!-- পরের ধাপে chapter-এর লেখা এখানে আসবে -->
-<div id="story" aria-live="polite"></div>
+<header id="hud" aria-hidden="true">
+  <div class="logo">
+    <svg class="ring" viewBox="0 0 300 84" preserveAspectRatio="none"><ellipse cx="150" cy="44" rx="144" ry="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5"/></svg>
+    <svg class="mini" viewBox="0 0 40 28"><path d="M2 14 L38 2 L22 26 L18 16 Z M18 16 L38 2" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>
+    <span id="logo-text">চিঠির যাত্রা</span>
+  </div>
+  <div class="tools">
+    <button id="btn-music" type="button" class="tool on" aria-label="গান চালু/বন্ধ">
+      <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.6" fill="currentColor"/><circle cx="17" cy="16" r="2.6" fill="currentColor"/></svg>
+    </button>
+    <button id="btn-sfx" type="button" class="tool on" aria-label="শব্দ চালু/বন্ধ">
+      <svg viewBox="0 0 24 24" class="spk"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<section id="chapter" aria-live="polite">
+  <span class="badge" id="ch-badge"></span>
+  <h2 id="ch-title"></h2>
+  <svg class="divider" viewBox="0 0 260 30"><path d="M4 18 Q70 6 124 16 M136 16 Q190 6 256 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M130 27 C118 18 118 10 124 10 C127 10 130 13 130 15 C130 13 133 10 136 10 C142 10 142 18 130 27 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <p id="ch-text"></p>
+</section>
+
+<div id="hint" aria-hidden="true">
+  <svg viewBox="0 0 30 46"><rect x="2" y="2" width="26" height="42" rx="13" fill="none" stroke="currentColor" stroke-width="2"/><rect class="wheel" x="13" y="9" width="4" height="9" rx="2" fill="currentColor"/></svg>
+  <span>স্ক্রল করো</span>
+</div>
+
+<div id="counter" aria-hidden="true">
+  <span id="cnt">১ / ৫</span>
+  <div class="track"><i id="track-fill"></i><b style="--t:0%"></b><b style="--t:25%"></b><b style="--t:50%"></b><b style="--t:75%"></b><b style="--t:100%"></b></div>
+</div>
+
+<section id="end" aria-hidden="true">
+  <p id="end-line"></p>
+  <button id="reply" type="button"></button>
+</section>
+
+<div id="modal" role="dialog" aria-modal="true" hidden>
+  <div class="sheet">
+    <textarea id="reply-text" rows="6"></textarea>
+    <div class="row">
+      <button id="send" type="button">পাঠাও</button>
+      <button id="copy" type="button" class="ghost">কপি করো</button>
+      <button id="close" type="button" class="ghost">বন্ধ</button>
+    </div>
+  </div>
+</div>
 
 <div id="loader" role="status">
   <svg class="fold" viewBox="0 0 120 80" aria-hidden="true">
@@ -33,23 +77,15 @@
 </div>
 
 <section id="intro" aria-hidden="true">
-  <p class="eyebrow">CSM Mohasin Alam-এর পক্ষ থেকে</p>
-  <h1>চিঠির যাত্রা</h1>
-  <p class="sub">একটা কাগজের বিমান, কিছু স্মৃতি,<br>আর একটা চিঠি।</p>
-  <button id="start" type="button">শুরু করি</button>
-  <p class="tip">ধীরে ধীরে নিচে scroll করো</p>
+  <p class="eyebrow" id="in-eyebrow"></p>
+  <h1 id="in-title"></h1>
+  <p class="sub" id="in-sub"></p>
+  <button id="start" type="button"></button>
+  <p class="tip">ধীরে ধীরে নিচে স্ক্রল করো · সাউন্ড চালু রাখলে ভালো লাগবে</p>
 </section>
 
-<div id="hint" aria-hidden="true"><span>নিচে scroll করো</span><i></i></div>
-
-<nav id="rail" aria-hidden="true">
-  <div class="line"><i id="rail-fill"></i></div>
-  <b style="--t:10%">১</b><b style="--t:30%">২</b><b style="--t:50%">৩</b><b style="--t:70%">৪</b><b style="--t:90%">৫</b>
-</nav>
-
-<div id="debug" hidden></div>
-
 <noscript><p style="padding:2rem;font-family:sans-serif">এই অভিজ্ঞতার জন্য JavaScript চালু থাকতে হবে।</p></noscript>
+<script src="config.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
