@@ -116,3 +116,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 #hint small{display:block;font-size:.8em;opacity:.75;margin-top:.2em}
 @media (pointer:coarse){.pc-only{display:none!important}}
+
+#explore{position:fixed;z-index:21;right:16px;top:calc(72px + var(--safe-t));display:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(40,20,50,.42);color:#fff;font:inherit;font-size:15px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+body.playing #explore{display:block}
+#exhint,#joy,#exud{display:none}
+body.explore #exhint{display:block;position:fixed;z-index:21;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--safe-b,0px));padding:8px 14px;border-radius:999px;background:rgba(30,15,40,.5);color:#fff;font-size:13px;text-align:center;max-width:92vw;pointer-events:none}
+body.explore #chapter,body.explore #counter,body.explore #hint,body.explore #end{display:none!important}
+body.explore{touch-action:none;overscroll-behavior:none}
+@media (pointer:coarse){
+ body.explore #exhint{bottom:auto;top:calc(120px + var(--safe-t))}
+ body.explore #joy{display:block;position:fixed;z-index:22;left:22px;bottom:calc(30px + var(--safe-b,0px));width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);touch-action:none}
+ #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.55)}
+ body.explore #exud{display:flex;flex-direction:column;gap:10px;position:fixed;z-index:22;right:22px;bottom:calc(30px + var(--safe-b,0px))}
+ #exud button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);color:#fff;font-size:20px;touch-action:none}
+}
+
+#cambtn{display:none;position:fixed;z-index:21;right:16px;top:calc(120px + var(--safe-t));padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(40,20,50,.42);color:#fff;font:inherit;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+body.explore #cambtn{display:block}
+@media (pointer:coarse){body.explore #exhint{top:calc(170px + var(--safe-t))}}
