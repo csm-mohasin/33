@@ -156,3 +156,12 @@ body.explore #cambtn{display:block}
 #gm #gnext,#gm #gagain{background:linear-gradient(180deg,#ffb86b,#e0457b)!important;color:#fff!important;box-shadow:0 8px 26px rgba(224,69,123,.5)!important}
 #gh .s,#gh .m{background:rgba(28,14,44,.55)!important;border:1px solid rgba(255,214,150,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gmap{background:rgba(24,12,40,.6)!important;border:1.5px solid rgba(255,214,150,.6)!important;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+
+/* চরিত্র: নামো/ওঠো বোতাম, লাফ, টোস্ট */
+#landbtn,#jumpbtn,#toast{display:none}
+body.explore:not(.gaming) #landbtn{display:flex;align-items:center;gap:6px;position:fixed;z-index:22;right:22px;bottom:calc(158px + var(--safe-b,0px));padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 15px/1 inherit;font-family:inherit;touch-action:manipulation;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+body.walking #exud{display:none!important}
+body.walking:not(.gaming) #jumpbtn{display:block;position:fixed;z-index:22;right:22px;bottom:calc(60px + var(--safe-b,0px));width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.22);color:#fff;font-size:30px;touch-action:none}
+body.walking:not(.gaming) #landbtn{bottom:calc(150px + var(--safe-b,0px))}
+#toast{position:fixed;z-index:40;left:50%;top:calc(90px + var(--safe-t,0px));transform:translate(-50%,-8px);padding:10px 16px;border-radius:999px;background:rgba(30,15,40,.72);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.show{display:block;opacity:1;transform:translate(-50%,0)}
