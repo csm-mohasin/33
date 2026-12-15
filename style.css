@@ -165,3 +165,4 @@ body.walking:not(.gaming) #jumpbtn{display:block;position:fixed;z-index:22;right
 body.walking:not(.gaming) #landbtn{bottom:calc(150px + var(--safe-b,0px))}
 #toast{position:fixed;z-index:40;left:50%;top:calc(90px + var(--safe-t,0px));transform:translate(-50%,-8px);padding:10px 16px;border-radius:999px;background:rgba(30,15,40,.72);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #toast.show{display:block;opacity:1;transform:translate(-50%,0)}
+#exhint{display:none!important}
