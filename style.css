@@ -205,3 +205,103 @@ body.fp #exhint{display:none}
 }
 #spdbtn{display:none}
 body.explore:not(.gaming) #spdbtn{display:block;position:fixed;z-index:22;right:14px;top:calc(166px + var(--safe-t,0px));padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:600 14px/1 inherit;font-family:inherit;touch-action:manipulation;cursor:pointer}
+
+/* ===== মোবাইল কন্ট্রোল v2: বড়, স্কেলেবল, সাজানো যায় ===== */
+:root{--u:clamp(50px,14vmin,88px)}
+@media (pointer:coarse){
+  /* মাঝখানের নির্দেশনা-লাইন শুধু পিসিতে */
+  #exhint,body.explore #exhint{display:none!important}
+
+  body.touchui #joy,body.touchui .hudit{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  body.explore #joy{--k:calc(var(--u)*.95*var(--s,1));width:calc(var(--u)*2.3*var(--s,1))!important;height:calc(var(--u)*2.3*var(--s,1))!important;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);box-shadow:0 4px 18px rgba(0,0,0,.25),inset 0 0 22px rgba(255,255,255,.12)}
+  #joy i{width:var(--k)!important;height:var(--k)!important;margin:calc(var(--k)/-2) 0 0 calc(var(--k)/-2)!important;background:rgba(255,255,255,.62);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+
+  body.touchui #jumpbtn{width:calc(var(--u)*1.3)!important;height:calc(var(--u)*1.3)!important;font-size:calc(var(--u)*.5)!important;line-height:1;padding:0;background:rgba(255,255,255,.26)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.28)}
+  body.touchui #batk{width:calc(var(--u)*1.1)!important;height:calc(var(--u)*1.1)!important;font-size:calc(var(--u)*.46)!important;line-height:1;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+  body.touchui #buse{width:calc(var(--u)*1)!important;height:calc(var(--u)*1)!important;font-size:calc(var(--u)*.42)!important;line-height:1;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+  body.touchui #exud{gap:calc(var(--u)*.2)}
+  body.touchui #exud button{width:calc(var(--u)*.95)!important;height:calc(var(--u)*.95)!important;font-size:calc(var(--u)*.38)!important;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+
+  body.touchui #landbtn,body.touchui #spdbtn,body.touchui #explore,body.touchui #cambtn{font-size:max(14px,calc(var(--u)*.26))!important;padding:max(8px,calc(var(--u)*.17)) max(14px,calc(var(--u)*.3))!important;white-space:nowrap;line-height:1.1!important}
+  body.touchui #ptools{gap:max(6px,calc(var(--u)*.1))}
+  body.touchui #ptools button{width:max(44px,calc(var(--u)*.7))!important;height:max(44px,calc(var(--u)*.7))!important;font-size:max(20px,calc(var(--u)*.34))!important}
+  body.touchui #hotbar .hbm{width:max(46px,calc(var(--u)*.72))!important;height:max(48px,calc(var(--u)*.74))!important;font-size:max(18px,calc(var(--u)*.3))!important}
+  body.touchui #hotbar .cur{width:max(58px,calc(var(--u)*.92))!important;height:max(58px,calc(var(--u)*.92))!important}
+  body.touchui #hotbar .cur img{width:max(38px,calc(var(--u)*.6))!important;height:max(38px,calc(var(--u)*.6))!important}
+  body.touchui #hbname{font-size:max(13px,calc(var(--u)*.22))}
+
+  /* সেটিংস বোতাম */
+  #hudset{display:none}
+  body.touchui.explore:not(.gaming) #hudset{display:flex;align-items:center;justify-content:center;position:fixed;z-index:22;width:max(44px,calc(var(--u)*.7));height:max(44px,calc(var(--u)*.7));padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(28,14,44,.5);color:#fff;font-size:max(20px,calc(var(--u)*.36));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:manipulation}
+}
+
+/* ===== সাজানোর মোড (Free Fire-ধাঁচ) ===== */
+#hudedit,#hudpanel{display:none}
+body.hudedit #hudedit{display:block;position:fixed;inset:0;z-index:24;pointer-events:none;background-color:rgba(10,6,20,.45);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px}
+body.hudedit .hudit{z-index:26!important;outline:2px dashed rgba(255,255,255,.85);outline-offset:3px;touch-action:none}
+body.hudedit .hudit.hudsel{outline:3px solid #ffd18a;box-shadow:0 0 0 7px rgba(255,209,138,.28)}
+body.hudedit #hudset{display:flex!important}
+body.hudedit.he-walk #jumpbtn,body.hudedit.he-walk #batk,body.hudedit.he-walk #buse{display:flex!important}
+body.hudedit.he-walk #hbwrap,body.hudedit.he-walk #ptools{display:flex!important}
+body.hudedit.he-walk #exud{display:none!important}
+body.hudedit:not(.he-walk) #exud{display:flex!important}
+body.hudedit:not(.he-walk) #jumpbtn,body.hudedit:not(.he-walk) #batk,body.hudedit:not(.he-walk) #buse,body.hudedit:not(.he-walk) #ptools,body.hudedit:not(.he-walk) #hbwrap{display:none!important}
+body.hudedit #hbwrap{min-width:170px;min-height:76px}
+body.hudedit #landbtn,body.hudedit #spdbtn,body.hudedit #explore,body.hudedit #cambtn{display:flex!important;align-items:center;gap:6px}
+body.hudedit #explore,body.hudedit #cambtn,body.hudedit #spdbtn{display:block!important}
+body.hudedit #hudpanel{display:block;position:fixed;z-index:40;top:calc(8px + var(--safe-t,0px));left:50%;transform:translateX(-50%);width:min(520px,94vw);box-sizing:border-box;padding:8px 12px 10px;border-radius:16px;background:rgba(28,14,44,.86);border:1px solid rgba(255,214,150,.55);color:#fff;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);touch-action:none}
+#hudpanel[hidden]{display:none!important}
+#hudpanel .hp-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#hudpanel .grip{cursor:grab;font-size:20px;line-height:1;padding:2px 8px;opacity:.8;touch-action:none}
+#hudpanel .hp-name{margin-left:auto;color:#ffd18a;font-weight:600}
+#hudpanel .hp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#hudpanel label{flex:1 1 180px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#hudpanel input[type=range]{flex:1;min-width:80px;accent-color:#ffb86b;height:28px}
+#hudpanel button{flex:1;padding:9px 6px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+#hudpanel button.pri{background:linear-gradient(180deg,#ffb86b,#e0457b);border-color:transparent;font-weight:700}
+#hudpanel .hp-row+.hp-row{margin-top:6px}
+
+/* ===== SVG আইকন ===== */
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;display:block;flex:none}
+.ico{display:contents;font-style:normal}
+.ico .ic{width:1.2em;height:1.2em}
+#jumpbtn,#batk,#buse,#exud button,#ptools button,#hotbar .hbm,#hudset{display:flex;align-items:center;justify-content:center}
+body.walking #landbtn .ic-land,body:not(.walking) #landbtn .ic-fly,body.explore #explore .ic-exp-off,body:not(.explore) #explore .ic-exp-on,#cambtn:not(.auto) .ic-cam-auto,#cambtn.auto .ic-cam-mouse{display:none}
+#landbtn .ic-land,#landbtn .ic-fly{display:contents}
+body.walking #landbtn .ic-land,body:not(.walking) #landbtn .ic-fly{display:none}
+#explore .ic-exp-off,#explore .ic-exp-on,#cambtn .ic-cam-mouse,#cambtn .ic-cam-auto{display:contents}
+body.explore #explore .ic-exp-off,body:not(.explore) #explore .ic-exp-on,#cambtn:not(.auto) .ic-cam-auto,#cambtn.auto .ic-cam-mouse{display:none}
+@media (pointer:coarse){
+  /* মোবাইলে শুধু আইকন, লেখা নয় */
+  #landbtn span,#explore span,#cambtn span{display:none!important}
+  body.touchui #landbtn,body.touchui #explore,body.touchui #cambtn{width:calc(var(--u)*.9)!important;height:calc(var(--u)*.9)!important;padding:0!important;border-radius:50%!important;align-items:center;justify-content:center;gap:0;font-size:calc(var(--u)*.38)!important}
+  body.touchui.playing #explore,body.touchui.explore #cambtn{display:flex}
+  body.touchui #landbtn .ic,body.touchui #explore .ic,body.touchui #cambtn .ic{width:1em;height:1em}
+  body.touchui #spdbtn{display:flex;align-items:center;gap:6px}
+  body.touchui #spdbtn .ic{width:1.1em;height:1.1em}
+  body.touchui.explore:not(.gaming) #spdbtn{display:flex}
+  body.touchui #jumpbtn .ic,body.touchui #batk .ic,body.touchui #buse .ic,body.touchui #exud .ic,body.touchui #ptools .ic,body.touchui #hotbar .hbm .ic,body.touchui #hudset .ic{width:1em;height:1em}
+  body.touchui #ptools button{font-size:max(22px,calc(var(--u)*.36))!important}
+  body.touchui #hotbar .hbm{display:flex!important}
+}
+body.hudedit #landbtn,body.hudedit #explore,body.hudedit #cambtn,body.hudedit #spdbtn{display:flex!important}
+body.hudedit #hudpanel em{font-style:normal;min-width:38px;text-align:right;color:#ffd18a}
+
+@media (pointer:coarse){body.touchui.walking:not(.gaming) #jumpbtn,body.touchui.walking:not(.gaming) #batk,body.touchui.walking:not(.gaming) #buse{display:flex;align-items:center;justify-content:center}}
+
+/* ===== ভাসমান জয়স্টিক, লক, অটো-হাইড, অপশন ===== */
+#joyzone{display:none}
+@media (pointer:coarse){
+  body.touchui.explore:not(.gaming):not(.hudedit) #joyzone{display:block;position:fixed;z-index:21;top:0;bottom:0;width:50%;margin:0;padding:0;border:0;background:transparent;touch-action:none;-webkit-tap-highlight-color:transparent;outline:0}
+}
+#joy .lockb{display:none;position:absolute;left:50%;top:-12px;transform:translate(-50%,-100%);width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,184,107,.9);color:#2a1a40;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}
+#joy.locked .lockb{display:flex}
+body.touchui #batk.locked{background:rgba(255,184,107,.75)!important;box-shadow:0 0 0 4px rgba(255,209,138,.55),0 4px 16px rgba(0,0,0,.28)}
+body.hud-idle:not(.hudedit) .hudit{filter:opacity(.32)}
+.hudit{transition:filter .5s ease,transform .2s,background .2s}
+body.hudedit #joyzone{display:none!important}
+body.hudedit #hudpanel #hpv2[hidden],body.hudedit #hudpanel #hpv1[hidden]{display:none}
+#hudpanel .tg{flex:1 1 30%;opacity:.7}
+#hudpanel .tg.on{opacity:1;background:rgba(255,184,107,.28);border-color:#ffd18a}
+#hudpanel .tg.on::before{content:"✓ "}
+#hudpanel{max-height:calc(100vh - 16px);overflow-y:auto}

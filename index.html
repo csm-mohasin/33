@@ -89,19 +89,20 @@
 <noscript><p style="padding:2rem;font-family:sans-serif">এই অভিজ্ঞতার জন্য JavaScript চালু থাকতে হবে।</p></noscript>
 <script src="config.js"></script>
 <script src="app.js" defer></script>
-<button id="explore" type="button" aria-label="ঘুরে দেখার মোড">🧭 <span>ঘুরে দেখো</span></button>
-<button id="cambtn" type="button" aria-label="ক্যামেরা মোড বদলাও">🎥 <span>ক্যামেরা: মাউস</span></button>
+<button id="explore" type="button" aria-label="ঘুরে দেখার মোড"><i class="ico ic-exp-off"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><i class="ico ic-exp-on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg></i><span>ঘুরে দেখো</span></button>
+<button id="cambtn" type="button" aria-label="ক্যামেরা মোড বদলাও"><i class="ico ic-cam-mouse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg></i><i class="ico ic-cam-auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-2.6 5.9M20 5v5h-5"/></svg></i><span>ক্যামেরা: মাউস</span></button>
 <div id="exhint" aria-hidden="true">তীর/WASD = চলো · Shift+↑/↓ = ওপরে/নিচে · Shift+Space = ক্যামেরা মোড (মাউস ↔ অটো) · স্ক্রল = জুম</div>
-<button id="landbtn" type="button" aria-label="নামো / প্লেনে ওঠো">🧍 <span>নামো</span></button>
-<button id="jumpbtn" type="button" aria-label="লাফ">⤒</button>
+<button id="landbtn" type="button" aria-label="নামো / প্লেনে ওঠো"><i class="ico ic-land"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 8.5v6M7.5 11.5l4.5-1.5 4.5 1.5M8.5 21l3.5-6.5 3.5 6.5"/></svg></i><i class="ico ic-fly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13L21 3"/></svg></i><span>নামো</span></button>
+<button id="jumpbtn" type="button" aria-label="লাফ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V7M6 12l6-6 6 6M6 3h12"/></svg></button>
 <div id="toast" role="status"></div>
-<button id="spdbtn" type="button" aria-label="গতি">⚡ <span>1x</span></button>
+<button id="spdbtn" type="button" aria-label="গতি"><i class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></i><span>1x</span></button>
 <div id="cross"></div><div id="pstat"></div>
 <div id="hbwrap"><div id="hbname"></div><div id="hotbar"></div></div>
 <div id="palette"></div>
-<div id="ptools"><button id="bview" type="button" title="১ম/৩য়-পুরুষ (V)">👁</button><button id="bfly" type="button" title="ওড়া (ডাবল-Space)">🕊</button><button id="bghost" type="button" title="দেয়াল-পার (N)">👻</button><button id="bprone" type="button" title="শোয়া (C)">🛏</button><button id="bsneak" type="button" title="বসা (Shift)">🥷</button></div>
-<button id="batk" type="button" aria-label="ভাঙো/আঘাত">⛏</button><button id="buse" type="button" aria-label="বসাও">▣</button>
+<div id="ptools"><button id="bview" type="button" title="১ম/৩য়-পুরুষ (V)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="bfly" type="button" title="ওড়া (ডাবল-Space)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c4 0 7 2 10 7 3-5 6-7 10-7-1 6-5 9-10 10C7 17 3 14 2 8z"/></svg></button><button id="bghost" type="button" title="দেয়াল-পার (N)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2z"/><circle cx="9.5" cy="11" r="1" style="fill:currentColor"/><circle cx="14.5" cy="11" r="1" style="fill:currentColor"/></svg></button><button id="bprone" type="button" title="শোয়া (C)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 15h18v4M21 15v-3a3 3 0 00-3-3h-8v6"/><circle cx="6.5" cy="11" r="1.6"/></svg></button><button id="bsneak" type="button" title="বসা (Shift)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="5" r="2.2"/><path d="M13 8.5l-3 4.5 3.5 3V21M10 13l-4.5 1M13 8.5l4 3.5"/></svg></button></div>
+<button id="batk" type="button" aria-label="ভাঙো/আঘাত"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M3 10C6 3 18 3 21 10"/><path d="M12 6.5V22"/></g></svg></button><button id="buse" type="button" aria-label="বসাও"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></button>
 <div id="joy" aria-hidden="true"><i></i></div>
-<div id="exud"><button id="exup" type="button" aria-label="ওপরে">▲</button><button id="exdn" type="button" aria-label="নিচে">▼</button></div>
+<div id="exud"><button id="exup" type="button" aria-label="ওপরে"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="exdn" type="button" aria-label="নিচে"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+<script src="hud.js"></script>
 </body>
 </html>
