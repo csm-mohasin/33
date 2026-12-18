@@ -20,7 +20,7 @@
   <div class="logo">
     <svg class="ring" viewBox="0 0 300 84" preserveAspectRatio="none"><ellipse cx="150" cy="44" rx="144" ry="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5"/></svg>
     <svg class="mini" viewBox="0 0 40 28"><path d="M2 14 L38 2 L22 26 L18 16 Z M18 16 L38 2" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>
-    <span id="logo-text">চিঠির যাত্রা</span>
+    <span id="logo-text"></span>
   </div>
   <div class="tools">
     <button id="btn-music" type="button" class="tool on" aria-label="গান চালু/বন্ধ">
@@ -71,7 +71,7 @@
     <polygon class="p2" points="8,40 52,44 60,72"/>
     <polygon class="p3" points="112,8 52,44 60,72"/>
   </svg>
-  <p class="loader-text">ভাঁজ হচ্ছে…</p>
+  <p class="loader-text">লোড হচ্ছে…</p>
   <div class="bar"><i id="bar-fill"></i></div>
   <p class="pct" id="pct">০%</p>
   <p class="err" id="err" hidden></p>
@@ -81,9 +81,9 @@
   <p class="eyebrow" id="in-eyebrow"></p>
   <h1 id="in-title"></h1>
   <p class="sub" id="in-sub"></p>
-  <button id="startGame" type="button">🎮 গেম খেলো</button>
+  
   <button id="start" type="button"></button>
-  <p class="tip">ধীরে ধীরে নিচে স্ক্রল করো · সাউন্ড চালু রাখলে ভালো লাগবে</p>
+  
 </section>
 
 <noscript><p style="padding:2rem;font-family:sans-serif">এই অভিজ্ঞতার জন্য JavaScript চালু থাকতে হবে।</p></noscript>
@@ -99,10 +99,11 @@
 <div id="cross"></div><div id="pstat"></div>
 <div id="hbwrap"><div id="hbname"></div><div id="hotbar"></div></div>
 <div id="palette"></div>
-<div id="ptools"><button id="bview" type="button" title="১ম/৩য়-পুরুষ (V)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="bfly" type="button" title="ওড়া (ডাবল-Space)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c4 0 7 2 10 7 3-5 6-7 10-7-1 6-5 9-10 10C7 17 3 14 2 8z"/></svg></button><button id="bghost" type="button" title="দেয়াল-পার (N)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2z"/><circle cx="9.5" cy="11" r="1" style="fill:currentColor"/><circle cx="14.5" cy="11" r="1" style="fill:currentColor"/></svg></button><button id="bprone" type="button" title="শোয়া (C)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 15h18v4M21 15v-3a3 3 0 00-3-3h-8v6"/><circle cx="6.5" cy="11" r="1.6"/></svg></button><button id="bsneak" type="button" title="বসা (Shift)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="5" r="2.2"/><path d="M13 8.5l-3 4.5 3.5 3V21M10 13l-4.5 1M13 8.5l4 3.5"/></svg></button></div>
+<div id="ptools"><button id="bbrush" type="button" title="একসাথে অনেক ব্লক" style="font:700 13px sans-serif">1×1</button><button id="bview" type="button" title="১ম/৩য়-পুরুষ (V)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="bfly" type="button" title="ওড়া (ডাবল-Space)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c4 0 7 2 10 7 3-5 6-7 10-7-1 6-5 9-10 10C7 17 3 14 2 8z"/></svg></button><button id="bghost" type="button" title="দেয়াল-পার (N)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2z"/><circle cx="9.5" cy="11" r="1" style="fill:currentColor"/><circle cx="14.5" cy="11" r="1" style="fill:currentColor"/></svg></button><button id="bprone" type="button" title="শোয়া (C)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 15h18v4M21 15v-3a3 3 0 00-3-3h-8v6"/><circle cx="6.5" cy="11" r="1.6"/></svg></button><button id="bsneak" type="button" title="বসা (Shift)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="5" r="2.2"/><path d="M13 8.5l-3 4.5 3.5 3V21M10 13l-4.5 1M13 8.5l4 3.5"/></svg></button></div>
 <button id="batk" type="button" aria-label="ভাঙো/আঘাত"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M3 10C6 3 18 3 21 10"/><path d="M12 6.5V22"/></g></svg></button><button id="buse" type="button" aria-label="বসাও"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></button>
 <div id="joy" aria-hidden="true"><i></i></div>
 <div id="exud"><button id="exup" type="button" aria-label="ওপরে"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="exdn" type="button" aria-label="নিচে"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <script src="hud.js"></script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

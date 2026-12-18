@@ -305,3 +305,14 @@ body.hudedit #hudpanel #hpv2[hidden],body.hudedit #hudpanel #hpv1[hidden]{displa
 #hudpanel .tg.on{opacity:1;background:rgba(255,184,107,.28);border-color:#ffd18a}
 #hudpanel .tg.on::before{content:"✓ "}
 #hudpanel{max-height:calc(100vh - 16px);overflow-y:auto}
+
+/* ফোন: কন্ট্রোল শুধু নিজের মোডে দেখাবে (স্ক্রল-গল্পে লুকানো, উড়ার সময় হাঁটার বোতাম লুকানো) */
+body.touchui:not(.explore):not(.hudedit) :is(#hudset,#spdbtn,#jumpbtn,#batk,#buse,#landbtn,#exud,#joy,#joyzone,#ptools,#hbwrap){display:none!important}
+body.touchui.explore:not(.walking):not(.hudedit) :is(#jumpbtn,#batk,#buse,#ptools,#hbwrap){display:none!important}
+body.touchui.walking:not(.hudedit) #exud{display:none!important}
+
+#chapter,#hint,#counter,#end,#modal,#explore,#scroller,.logo .ring,.logo .mini,#in-eyebrow{display:none!important}
+body{overflow:hidden}
+
+html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,#joy,#hotbar,#palette{touch-action:none;-webkit-user-select:none;user-select:none}
